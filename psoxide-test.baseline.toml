@@ -1,8 +1,8 @@
 # Written by `psoxide-test bless`; edit only by blessing again (decision 4: a bar changes by editing
 # psoxide-test.toml with a reason, never by hand-editing these numbers).
 schema = 1
-blessed_commit = "4a9a0c4f0eecb4c1dcbd57aed9eecebdbcc53377"
-sdk_pin = "80d432926e69dc0bc6ac328c3c9b143a8d875754"
+blessed_commit = "8c70082dadea57946eebf48eee78bab245d0a53c"
+sdk_pin = "270dabca7b91ca123a6f435ab8754e56ab3f4af2"
 
 [size.ship]
 text = 249728
@@ -13,10 +13,17 @@ free = 1465096
 [speed.classic]
 offsets = [-48, -36, -24, -12, 0, 12, 24, 36]
 flips = [1560, 1560, 1560, 1556, 1556, 1556, 1556, 1556]
-work_per_frame = [517769, 517764, 517758, 519123, 519122, 519118, 519118, 519118]
-frame_work_p99 = [507163, 507163, 507163, 507163, 512915, 513634, 513890, 518752]
+work_per_frame = [517724, 517718, 517712, 519077, 519076, 519076, 519076, 519076]
+frame_work_p99 = [507349, 507349, 507349, 507349, 507353, 507353, 507353, 507353]
 vblanks = ["1:1549,5:10", "1:1549,5:10", "1:1549,5:10", "1:1545,5:10", "1:1544,5:11", "1:1544,5:11", "1:1544,5:11", "1:1544,5:11"]
-layouts = []
+
+[[speed.classic.layouts]]
+path = "pgo/celeste-collection.layout"
+sha256 = "5dac5b93c09b43526a3da1b3b4b66f5c528501c5cbd285b0c2f63b0f89f9e206"
+
+[speed.classic.layouts.searched]
+method = "conflict"
+passes = 4
 
 [speed.classic.identity]
 tape = "pgo/classic.pxtape"
@@ -29,10 +36,17 @@ gate_revision = "97cd078f9d2a33eb6aff274541bccc118f5b12e8"
 [speed.lani]
 offsets = [-48, -36, -24, -12, 0, 12, 24, 36]
 flips = [2900, 2900, 2900, 2900, 2900, 2900, 2900, 2900]
-work_per_frame = [528744, 528744, 528743, 528743, 528743, 528745, 528743, 528744]
-frame_work_p99 = [531112, 531112, 531112, 531112, 531112, 531112, 531112, 531112]
+work_per_frame = [528693, 528691, 528688, 528690, 528690, 528691, 528690, 528691]
+frame_work_p99 = [531090, 531090, 531090, 531090, 531090, 531090, 531087, 531087]
 vblanks = ["1:2899", "1:2899", "1:2899", "1:2899", "1:2899", "1:2899", "1:2899", "1:2899"]
-layouts = []
+
+[[speed.lani.layouts]]
+path = "pgo/celeste-collection.layout"
+sha256 = "5dac5b93c09b43526a3da1b3b4b66f5c528501c5cbd285b0c2f63b0f89f9e206"
+
+[speed.lani.layouts.searched]
+method = "conflict"
+passes = 4
 
 [speed.lani.identity]
 tape = "pgo/lani.pxtape"
@@ -80,7 +94,7 @@ clock_waits = 0
 [host]
 
 [maps]
-ship = "e9012701c0046497ee040e71b8c229b0a6c67c0ec60e5f3288cb8289e73e5015"
+ship = "70ad82a78c2e35fd87a93445628663e4d99bf78f02b2ede392c71d3f2f898e19"
 
 [load.boot-to-menu]
 vblanks = 78

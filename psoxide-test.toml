@@ -10,9 +10,17 @@ repository = "EBonura/celeste-collection-psx"
 name = "ship"
 out = "build/ship"
 commands = [["make", "collection-disc"]]
-collect = { "celeste-collection.bin" = "dist/celeste-collection.bin", "celeste-collection.cue" = "dist/celeste-collection.cue", "celeste-collection.map" = "dist/celeste-collection.map", "celeste-collection.exe" = "dist/celeste-collection.exe" }
+collect = { "celeste-collection.bin" = "dist/celeste-collection.bin", "celeste-collection.cue" = "dist/celeste-collection.cue", "celeste-collection.map" = "dist/celeste-collection.map", "celeste-collection.exe" = "dist/celeste-collection.exe", "celeste-collection.order" = "dist/celeste-collection.order", "celeste-collection.order.placed" = "dist/celeste-collection.order.placed" }
 disc = "celeste-collection.cue"
 map = "celeste-collection.map"
+# The ordering file the searched layout gave the link, and its .placed sidecar: the harness
+# checks the ship map followed it.
+order = "celeste-collection.order"
+exe = "celeste-collection.exe"
+# The layout `psoxide-test layout` searches over the Classic and Lani speed windows:
+# COLLECTION_LAYOUT=off gives the unordered first link (one plain link, no ordering file).
+layout_files = ["pgo/celeste-collection.layout"]
+unordered_env = { COLLECTION_LAYOUT = "off" }
 
 # The journeys' disc: the same collection with the result receipts (CELESTE_JOURNEY, LANI_JOURNEY,
 # SHELL_PHASE), pressed with --diag. Built second: it overwrites the cargo target of the shipping exe.

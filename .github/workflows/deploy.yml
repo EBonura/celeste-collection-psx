@@ -27,6 +27,9 @@ jobs:
     steps:
       - name: Check out the reviewed release
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
 
       - name: Check PSoXide project inputs
         uses: EBonura/PSoXide/.github/actions/verify@7dc119e60bd04670544daa43206feeafc04dc9bc
@@ -43,6 +46,17 @@ jobs:
             echo "VERSION ${version} does not match collection Cargo.toml ${crate_version}" >&2
             exit 1
           }
+          # A dry run may verify a reviewed disc from an earlier release.
+          # Never publish that image as the current crate version.
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "${{ inputs.publish }}" == false ]]; then
+            image_commit="$(git log -1 --format=%H -- release/celeste-collection.bin)"
+            git diff --exit-code "$image_commit" HEAD -- release/
+            image_version="$(git show "$image_commit:VERSION" | tr -d '[:space:]')"
+            image_crate="$(git show "$image_commit:games/celeste-collection/Cargo.toml" | awk -F'"' '/^version[[:space:]]*=/{print $2; exit}')"
+            [[ "$image_version" == "$image_crate" ]]
+            echo "Dry run of reviewed disc $image_version at $image_commit. Current source is $version." >> "$GITHUB_STEP_SUMMARY"
+            version="$image_version"
+          fi
           grep -Fq "v${version}" release/README.txt || {
             echo "release/README.txt does not identify v${version}" >&2
             exit 1

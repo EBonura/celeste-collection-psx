@@ -85,26 +85,9 @@ REPRO := RUSTC_WRAPPER=$(REPRO_RUSTC) PSOXIDE_REPRO_ROOT=$(ROOT)
 repro-rustc: psoxide
 	cargo build -q --release --locked --manifest-path $(PSOXIDE)/Cargo.toml -p psoxide-pgo --bin psoxide-rustc
 
-# psoxide-components resolves a compound workspace's root Cargo.lock with
-# `cargo metadata --offline`, so every registry crate it needs must already be
-# in CARGO_HOME. A developer machine has them; a fresh CI runner does not, and
-# the import fails with "no matching package named ...". This target fills the
-# registry first: it imports the locked components into a scratch tree without
-# the editor's Cargo.lock (no offline resolve runs), puts the editor's locked
-# Cargo.lock back from the pinned revision, and runs an online `cargo fetch`.
-# Starting from that lock keeps the fetched versions the ones the offline
-# resolve then asks for. CI runs this before `make psoxide`.
-PRIME := $(ROOT)/target/psoxide-registry-prime
-psoxide-prime:
-	@[ -x "$(COMPONENTS)/bin/psoxide-components" ] || cargo install -q --locked \
-		--git https://github.com/EBonura/PSoXide --rev $(SDK_REV) --root "$(COMPONENTS)" psoxide-link
-	rm -rf "$(PRIME)" && mkdir -p "$(PRIME)"
-	jq 'del(.components.editor.paths[] | select(. == "Cargo.lock"))' "$(ROOT)/components.lock.json" > "$(PRIME)/components.lock.json"
-	"$(COMPONENTS)/bin/psoxide-components" --root "$(PRIME)/tree" --lock "$(PRIME)/components.lock.json"
-	curl --fail --silent --show-error --location --retry 3 -o "$(PRIME)/tree/Cargo.lock" \
-		"https://raw.githubusercontent.com/$$(jq -r .components.editor.repository "$(ROOT)/components.lock.json")/$$(jq -r .components.editor.revision "$(ROOT)/components.lock.json")/Cargo.lock"
-	cd "$(PRIME)/tree" && cargo fetch
-	rm -rf "$(PRIME)"
+# The locked component importer primes a cold registry and verifies the resulting lock.
+# Keep the former entry point for local build scripts.
+psoxide-prime: psoxide
 
 # The SDK's architecture gate (sdk/docs/GATE.md) over one program, before it compiles:
 # `make gate-celeste`, `gate-celeste2`, `gate-celeste-collection`. The exceptions it

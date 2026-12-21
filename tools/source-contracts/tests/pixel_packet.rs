@@ -9,6 +9,8 @@ mod common;
 use common::{index, index_from};
 
 const PRELUDE: &str = r####"#![allow(static_mut_refs)]
+// GP0 monochrome rectangle opcode from psx_hw::gpu::packet.
+mod packet { pub const FLAT_RECT: u32 = 0x6000_0000; }
 static mut SCALE:i16=2;static mut CAM_X:i16=0;static mut CAM_Y:i16=0;static mut V_OFS:i16=-8;
 static mut PAL:[u8;16]=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15];
 static mut OUTPUT:[u32;3]=[0;3];

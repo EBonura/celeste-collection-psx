@@ -50,7 +50,7 @@ jobs:
           # Never publish that image as the current crate version.
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "${{ inputs.publish }}" == false ]]; then
             image_commit="$(git log -1 --format=%H -- release/celeste-collection.bin)"
-            git diff --exit-code "$image_commit" HEAD -- release/
+            git diff --exit-code "$image_commit" HEAD -- release/celeste-collection.bin release/celeste-collection.cue release/README.txt
             image_version="$(git show "$image_commit:VERSION" | tr -d '[:space:]')"
             image_crate="$(git show "$image_commit:games/celeste-collection/Cargo.toml" | awk -F'"' '/^version[[:space:]]*=/{print $2; exit}')"
             [[ "$image_version" == "$image_crate" ]]

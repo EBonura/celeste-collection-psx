@@ -23,10 +23,15 @@ concurrency:
 jobs:
   package:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - name: Check out the reviewed release
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      - name: Check PSoXide project inputs
+        uses: EBonura/PSoXide/.github/actions/verify@7d452fc13b9ad1d9ac2c73ad0428c539a0c01edf
+        with:
+          mode: package
       - name: Validate version and disc package
         id: package
         shell: bash

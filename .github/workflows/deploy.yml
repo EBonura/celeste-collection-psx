@@ -29,7 +29,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Check PSoXide project inputs
-        uses: EBonura/PSoXide/.github/actions/verify@7d452fc13b9ad1d9ac2c73ad0428c539a0c01edf
+        uses: EBonura/PSoXide/.github/actions/verify@7dc119e60bd04670544daa43206feeafc04dc9bc
         with:
           mode: package
       - name: Validate version and disc package
@@ -72,11 +72,11 @@ jobs:
           retention-days: 30
 
       - name: Validate destination and optionally publish
-        uses: EBonura/PSoXide/.github/actions/itch-publish@31c3149b755790ad37fd4ead132c66cd2821c9f3
+        uses: EBonura/PSoXide/.github/actions/itch-publish@7dc119e60bd04670544daa43206feeafc04dc9bc
         with:
           source-dir: release
           target: bonnie-studios/celeste-classic-collection-psx:psx
           user-version: ${{ steps.package.outputs.version }}
-          publish: ${{ github.event_name == 'push' || inputs.publish }}
+          publish: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.publish) }}
         env:
           BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
